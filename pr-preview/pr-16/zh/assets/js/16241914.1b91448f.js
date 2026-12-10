@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkdocs=self.webpackChunkdocs||[]).push([[9567],{23140:e=>{e.exports=JSON.parse('[{"label":"release","permalink":"/pr-preview/pr-16/zh/blog/tags/release","count":10},{"label":"development","permalink":"/pr-preview/pr-16/zh/blog/tags/development","count":1}]')}}]);
