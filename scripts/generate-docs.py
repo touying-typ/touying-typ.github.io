@@ -53,11 +53,13 @@ SOURCE_FILES = [
     ("core/blocks.typ", "Blocks", "Content blocks with their own animation behaviour."),
     ("core/waypoints.typ", "Waypoints", "Named positions in a slide's animation timeline."),
     ("core/slides.typ", "Slides", "Core slide creation functions."),
+    ("core/frozen.typ", "Frozen", "Counters and states that stay in step between subslides."),
     ("core/article.typ", "Article", "Article mode functions."),
     ("components.typ", "Components", "Reusable UI components for slides."),
     ("utils.typ", "Utils", "Utility functions used throughout Touying."),
     ("magic.typ", "Magic", "Show-rule helpers that enhance Typst behaviour."),
     ("pdfpc.typ", "Pdfpc", "Functions for generating pdfpc presenter metadata."),
+    ("extern.typ", "Warnings", "Turning the warnings of Touying off and on."),
 ]
 
 # Theme files to document, in order (file → display title → description)
@@ -838,8 +840,9 @@ def main() -> None:
         "## Core Modules",
         "",
     ]
-    for _, title, description in SOURCE_FILES:
-        index_lines.append(f"- **{title}** – {description}")
+    for source_file, title, description in SOURCE_FILES:
+        if os.path.isfile(os.path.join(TOUYING_SRC, source_file)):
+            index_lines.append(f"- **{title}** – {description}")
     index_lines.append("")
     index_lines.append("## Themes")
     index_lines.append("")

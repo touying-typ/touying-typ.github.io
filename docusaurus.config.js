@@ -4,9 +4,13 @@
 // There are various equivalent ways to declare your Docusaurus config.
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
+import { existsSync } from 'node:fs';
 import {themes as prismThemes} from 'prism-react-renderer';
 import { light as typstLight, dark as typstDark } from './src/theme/typst.js';
 import remarkExample from './src/remark/remark-example.js';
+
+// Older release tags do not include Japanese docs yet.
+const hasJapaneseDocs = existsSync('touying/docs/ja');
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -30,20 +34,21 @@ const config = {
   onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',
 
-  // Internationalization: English (default) and Chinese
+  // Internationalization: English (default), Chinese and Japanese
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'zh'],
+    locales: hasJapaneseDocs ? ['en', 'zh', 'ja'] : ['en', 'zh'],
     localeConfigs: {
       en: { label: 'English' },
       zh: { label: '中文' },
+      ja: { label: '日本語' },
     },
   },
 
   plugins: [
     [
       require.resolve('docusaurus-lunr-search'),
-      { languages: ['en', 'zh'] },
+      { languages: hasJapaneseDocs ? ['en', 'zh', 'ja'] : ['en', 'zh'] },
     ],
   ],
 
@@ -54,7 +59,7 @@ const config = {
       ({
         docs: {
           sidebarPath: './sidebars.js',
-          // Docs are sourced from the touying submodule (touying/docs/{en,zh}/).
+          // Docs are sourced from the touying submodule (touying/docs/{en,zh,ja}/).
           // Reference pages (docs/reference/**) are auto-generated from the
           // submodule source and have no corresponding editable file here.
           editUrl: ({ locale, docPath }) => {
@@ -62,7 +67,7 @@ const config = {
               // Auto-generated – no "Edit this page" link
               return undefined;
             }
-            const lang = locale === 'zh' ? 'zh' : 'en';
+            const lang = ['zh', 'ja'].includes(locale) ? locale : 'en';
             return `https://github.com/touying-typ/touying/tree/main/docs/${lang}/${docPath}`;
           },
           // Single version – no versioning drop-down

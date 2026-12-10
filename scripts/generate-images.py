@@ -105,7 +105,11 @@ except ImportError:
 
 # ── Configuration ─────────────────────────────────────────────────────────────
 
-DOCS_DIRS = ["docs"]          # directories to scan (recursively)
+DOCS_DIRS = [
+    "docs",
+    "i18n/zh/docusaurus-plugin-content-docs/current",
+    "i18n/ja/docusaurus-plugin-content-docs/current",
+]  # directories to scan (recursively)
 DEST_DIR = "static/img/typst-generated"
 THEMES_PREVIEW_DIR = "static/img/themes"   # first-page previews for /themes page
 COLUMNS = 2          # pages per row in composite images
