@@ -5,6 +5,7 @@ Copy docs from the touying submodule into the Docusaurus doc directories.
 Source:
     touying/docs/en/**  →  docs/**
     touying/docs/zh/**  →  i18n/zh/docusaurus-plugin-content-docs/current/**
+    touying/docs/ja/**  →  i18n/ja/docusaurus-plugin-content-docs/current/**
 
 Run this before generate-docs.py and generate-images.py so that all
 hand-written documentation (from the touying submodule) is in place
@@ -33,6 +34,10 @@ MAPPINGS = [
     (
         "touying/docs/zh",
         "i18n/zh/docusaurus-plugin-content-docs/current",
+    ),
+    (
+        "touying/docs/ja",
+        "i18n/ja/docusaurus-plugin-content-docs/current",
     ),
 ]
 
